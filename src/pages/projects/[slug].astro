@@ -57,7 +57,7 @@ const jsonLd = [
       <dl class="proj-hero__meta" data-intro>
         <div><dt>Services</dt><dd>{p.tags.join(', ')}</dd></div>
         <div><dt>Category</dt><dd>{p.category}</dd></div>
-        <div><dt>Location</dt><dd>{p.location ?? '—'}</dd></div>
+        {p.location && <div><dt>Location</dt><dd>{p.location}</dd></div>}
       </dl>
     </div>
   </section>

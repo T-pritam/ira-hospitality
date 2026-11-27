@@ -1,5 +1,6 @@
 // Single source of truth for brand-wide details.
 // All values come from the current live site (irahospitality.co.in).
+import blogStatus from './blog-status.json';
 
 export const site = {
   name: 'IRA Hospitality',
@@ -25,27 +26,31 @@ export const site = {
     'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3805.8956537!2d78.5574!3d17.5449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDMyJzQxLjYiTiA3OMKwMzMnMjYuNiJF!5e0!3m2!1sen!2sin!4v1234567890',
   social: {
     instagram: 'https://www.instagram.com/ira.hospitality/',
-    facebook: 'https://www.facebook.com/profile.php?id=61972653785981',
   },
   // The IRA admin's API, e.g. https://admin.<domain>/api (set per environment; see .env.example)
   apiBase: (import.meta.env.PUBLIC_API_BASE || '').replace(/\/$/, ''),
 };
 
-export const mainNav = [
+// The Blog link shows only while at least one post is live in the admin
+// (blog-status.json is refreshed by scripts/sync-content.mjs at build time).
+export const hasBlog = blogStatus.livePosts > 0;
+const withBlog = <T extends { href: string }>(links: T[]) => (hasBlog ? links : links.filter((l) => l.href !== '/blogs/'));
+
+export const mainNav = withBlog([
   { label: 'Projects', href: '/projects/' },
   { label: 'Services', href: '/services/' },
   { label: 'About', href: '/about/' },
   { label: 'Blog', href: '/blogs/' },
-];
+]);
 
-export const menuNav = [
+export const menuNav = withBlog([
   { label: 'Homepage', href: '/' },
   { label: 'Projects', href: '/projects/' },
   { label: 'Services', href: '/services/' },
   { label: 'About Us', href: '/about/' },
   { label: 'Blog', href: '/blogs/' },
   { label: 'Contact Us', href: '/contact/' },
-];
+]);
 
 export const usefulLinks = [
   { label: 'Careers', href: '/careers/' },
@@ -53,10 +58,10 @@ export const usefulLinks = [
   { label: 'Terms & Conditions', href: '/terms-conditions/' },
 ];
 
-export const footerNav = [
+export const footerNav = withBlog([
   { label: 'Home', href: '/' },
   { label: 'Portfolio', href: '/projects/' },
   { label: 'Services', href: '/services/' },
   { label: 'Contact', href: '/contact/' },
   { label: 'Blog', href: '/blogs/' },
-];
+]);

@@ -2,7 +2,11 @@
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import Icon from '../../components/Icon.astro';
-import { jobs, formatDate } from '../../data/jobs';
+import { jobs, jobGroups, formatDate } from '../../data/jobs';
+// With departments set in the admin, roles are grouped and can be filtered by
+// department; without them the page is one list.
+const groups = jobGroups();
+const sections = groups.length ? groups : [{ name: '', slug: '', items: jobs }];
 ---
 <Base title="Careers" description={`Join Ira Hospitality in Hyderabad. ${jobs.length} open roles across marketing, design, kitchen, service, front office, finance and HR.`} headerTheme="light" label="Careers">
   <PageHero crumbs={[{ label: 'Careers' }]} cue={{ label: 'Open roles', href: '#roles' }}>
@@ -21,21 +25,34 @@ import { jobs, formatDate } from '../../data/jobs';
         </div>
         <p class="jobs-count" aria-live="polite"><span data-job-count>{jobs.length}</span> open positions</p>
       </div>
-      <ul class="job-list" role="list" data-job-list>
-        {jobs.map((j) => (
-          <li data-title={j.title.toLowerCase()}>
-            <a href={`/careers/${j.id}/`} class="job-row">
-              <div>
-                <h3>{j.title}</h3>
-                <div class="job-row__meta">
-                  <span>{j.location}</span><span>{j.type}</span><span>Posted {formatDate(j.posted)}</span>
-                </div>
-              </div>
-              <span class="round-arrow" aria-hidden="true"><Icon name="arrow-right" /></span>
-            </a>
-          </li>
+      {groups.length > 1 && (
+        <div class="job-filters" role="group" aria-label="Filter by department" data-reveal>
+          <button type="button" class="job-filter" aria-pressed="true" data-dept="">All roles <span>{jobs.length}</span></button>
+          {groups.map((g) => <button type="button" class="job-filter" aria-pressed="false" data-dept={g.slug}>{g.name} <span>{g.items.length}</span></button>)}
+        </div>
+      )}
+      <div class="job-groups" data-job-list>
+        {sections.map((g) => (
+          <section class="job-group" data-group={g.slug} aria-label={g.name || undefined}>
+            {g.name && groups.length > 1 && <h3 class="job-group__title">{g.name}</h3>}
+            <ul class="job-list" role="list">
+              {g.items.map((j) => (
+                <li data-title={`${j.title} ${j.department ?? ''}`.toLowerCase()}>
+                  <a href={`/careers/${j.id}/`} class="job-row">
+                    <div>
+                      <h3>{j.title}</h3>
+                      <div class="job-row__meta">
+                        <span>{j.location}</span><span>{j.type}</span><span>Posted {formatDate(j.posted)}</span>
+                      </div>
+                    </div>
+                    <span class="round-arrow" aria-hidden="true"><Icon name="arrow-right" /></span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         ))}
-      </ul>
+      </div>
       <p class="job-empty" data-job-empty hidden>No roles match your search. Try another keyword.</p>
     </div>
   </section>
@@ -43,14 +60,36 @@ import { jobs, formatDate } from '../../data/jobs';
 
 <script>
   const input = document.querySelector<HTMLInputElement>('[data-job-search]')!;
-  const items = Array.from(document.querySelectorAll<HTMLElement>('[data-job-list] li'));
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-job-list] [data-group]'));
+  const filters = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-dept]'));
   const count = document.querySelector<HTMLElement>('[data-job-count]')!;
   const empty = document.querySelector<HTMLElement>('[data-job-empty]')!;
-  input.addEventListener('input', () => {
+  let dept = '';
+  function apply() {
     const q = input.value.trim().toLowerCase();
     let n = 0;
-    items.forEach((li) => { const show = !q || li.dataset.title!.includes(q); li.hidden = !show; if (show) n++; });
+    for (const g of groups) {
+      let shown = 0;
+      const inDept = !dept || g.dataset.group === dept;
+      g.querySelectorAll<HTMLElement>('li').forEach((li) => {
+        const show = inDept && (!q || li.dataset.title!.includes(q));
+        li.hidden = !show;
+        if (show) shown++;
+      });
+      g.hidden = shown === 0;
+      n += shown;
+    }
     count.textContent = String(n);
     empty.hidden = n > 0;
-  });
+    // the list changed height: let pinned/scroll effects below re-measure
+    window.dispatchEvent(new Event('resize'));
+  }
+  input.addEventListener('input', apply);
+  for (const b of filters) {
+    b.addEventListener('click', () => {
+      dept = b.dataset.dept ?? '';
+      filters.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      apply();
+    });
+  }
 </script>

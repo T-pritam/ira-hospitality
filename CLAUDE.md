@@ -23,7 +23,7 @@ Astro 5 (static output, `format: 'directory'`, `site: https://www.irahospitality
 ## Layout
 ```
 src/data/        content: site.ts (contact, nav), projects.ts + projects.json, services.ts, people.ts (founders, testimonials, client names), jobs.ts + jobs.json, images.ts (glob of src/assets/img + pic() for admin-uploaded images)
-src/pages/       index, about, contact, blogs, blog/ (post via ?slug=), projects/[slug], services/[slug], careers/[id], careers/apply/[id], privacy-policy, terms-conditions, 404
+src/pages/       index, about, contact, blogs, blog/ (post via ?slug=), projects/[slug], services/[slug], careers (grouped by department when set), careers/[id], careers/apply/[id], privacy-policy, terms-conditions, 404
 src/components/  Header (floating glass bar + frosted mobile menu), Footer, SEO (meta, OG, JSON-LD), PageHero, CtaBand, ProjectCard, FounderCard, ContactForm, Button, Icon (inline SVG set)
 src/layouts/Base.astro   head, preloader (home only, once per session), header/footer, back-to-top
 src/styles/global.css    ALL styles + design tokens (:root)
@@ -78,7 +78,7 @@ The old site is the source for **content and page flow only**. Its look (black c
 
 ## Forms, content and API
 Projects, job openings, blog posts, enquiries and applications are managed in the **IRA admin** (separate repo `ira-admin`, deployed on its own subdomain). The site talks to its public API at `PUBLIC_API_BASE` (no default; set it per environment, see `.env.example`).
-- **Build time:** `scripts/sync-content.mjs` (prebuild) saves `GET /jobs` to `src/data/jobs.json` and `GET /projects` to `src/data/projects.json`. If the API is down or `PUBLIC_API_BASE` is unset, the committed snapshot is used and the build still succeeds. Projects/jobs changed in the admin reach the site through a rebuild (the admin can call the site's deploy hook).
+- **Build time:** `scripts/sync-content.mjs` (prebuild) saves `GET /jobs` to `src/data/jobs.json`, `GET /projects` to `src/data/projects.json`, and the number of live blog posts to `src/data/blog-status.json` (the Blog nav link is hidden while it is 0). If the API is down or `PUBLIC_API_BASE` is unset, the committed snapshot is used and the build still succeeds. Projects/jobs changed in the admin reach the site through a rebuild (the admin can call the site's deploy hook).
 - **Run time (browser):** contact form `POST /contacts`; applications upload the resume straight to storage (`POST /applications/resume-upload`, then `PUT` to the signed URL) and then `POST /applications` (JSON with `resumeKey`); blog list/post `GET /blogs`, `GET /blogs/:slug?incrementView=` (first view per browser only), card clicks `POST /blogs/:slug/click` via `sendBeacon`.
 - The admin's `CORS_ORIGINS` must include the site's origin (and staging/localhost when testing); the private storage bucket's CORS must allow `PUT` from the same origins. Never submit test data to the production admin.
 

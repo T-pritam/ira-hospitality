@@ -47,6 +47,13 @@ Rebuild irahospitality.co.in from scratch. The agency told the client the new si
 ## Backend (27 Nov 2026): new IRA admin
 The old Render/MongoDB backend is replaced by the **IRA admin** (repo `ira-admin`: Next.js + Postgres + S3-compatible storage). All data from the old admin (jobs, enquiries, ~4,500 applications with resumes) was migrated. The site now reads `PUBLIC_API_BASE` (no default) and the projects are managed in the admin (`src/data/projects.json` is the build snapshot). Details: "Forms, content and API" in `CLAUDE.md`, and `ira-admin/README.md`.
 
+### Updates (27 Nov 2026, evening)
+- **Careers:** roles are grouped by department, with filter chips, when departments are set in the admin (job editor → Department). Without departments the page stays one list. Jobs can have a closing date; closed jobs drop out of the API and the admin's daily job rebuilds the site.
+- **Blog link:** the Blog link in the header, menu and footer shows only while at least one post is live (`src/data/blog-status.json`, written by `sync-content.mjs`). The admin triggers a rebuild when the first post goes live or the last one is removed. `/blogs/` itself always exists.
+- **Project pages:** the Location fact is shown only when the project has one.
+- **Section 6 (client fixes) done so far:** Facebook removed (footer, contact page, structured data); the floating header bar sits 0.5 rem (≈ 0.2 cm) lower, with `--header-h` raised to match so page content keeps its spacing.
+- **Section 6 still waiting on the client:** where "chef" becomes "entrepreneur", the high-res logo and which logo container to remove, the WhatsApp number (for a floating button on desktop and mobile), the new address and phone number, the LinkedIn URL, and the exact studio email domain.
+
 ## Old backend facts (historical, found in the old site's JS bundle)
 - API base: `https://ira-zkxr.onrender.com/api` (Render; can cold-start slowly, so forms use a 60 s timeout and a "server waking up" note).
 - `POST /contacts`: JSON `{ name, email, phone, message, source }`, where `source` is `home_page` or `contact_page`.

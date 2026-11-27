@@ -1,5 +1,5 @@
-// Pulls the content managed in the IRA admin (job openings and projects) into
-// src/data/*.json before a build. Never fails the build: if the API is slow,
+// Pulls the content managed in the IRA admin (job openings, projects, and whether
+// any blog post is live) into src/data/*.json before a build. Never fails the build: if the API is slow,
 // down, or PUBLIC_API_BASE is not set, the last saved snapshot is used.
 import { readFile, writeFile } from 'node:fs/promises';
 
@@ -25,13 +25,14 @@ async function get(path) {
   }
 }
 
-async function sync(name, path, file, valid) {
+async function sync(name, path, file, valid, shape = (d) => d) {
   if (!API) return console.warn(`[sync-content] PUBLIC_API_BASE not set: using saved ${name} snapshot`);
   try {
     const data = await get(path);
     if (!valid(data)) throw new Error('unexpected response');
-    await writeFile(new URL(`../src/data/${file}`, import.meta.url), JSON.stringify(data, null, 2) + '\n');
-    console.log(`[sync-content] saved ${data.length} ${name}`);
+    const out = shape(data);
+    await writeFile(new URL(`../src/data/${file}`, import.meta.url), JSON.stringify(out, null, 2) + '\n');
+    console.log(`[sync-content] saved ${Array.isArray(out) ? `${out.length} ${name}` : `${name}: ${JSON.stringify(out)}`}`);
   } catch (e) {
     console.warn(`[sync-content] using saved ${name} snapshot (${e.message})`);
   }
@@ -40,3 +41,4 @@ async function sync(name, path, file, valid) {
 const isArr = (d) => Array.isArray(d);
 await sync('jobs', '/jobs', 'jobs.json', (d) => isArr(d) && d.every((j) => j._id && j.title));
 await sync('projects', '/projects', 'projects.json', (d) => isArr(d) && d.every((p) => p.slug && p.name && Array.isArray(p.gallery)));
+await sync('blog status', '/blogs?limit=1', 'blog-status.json', (d) => d && typeof d.total === 'number', (d) => ({ livePosts: d.total }));
