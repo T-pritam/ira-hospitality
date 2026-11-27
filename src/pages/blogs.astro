@@ -78,5 +78,11 @@ import { site } from '../data/site';
     }
   }
   search.addEventListener('input', () => { clearTimeout(timer); timer = window.setTimeout(() => load(search.value.trim()), 350); });
+  // Count clicks on post cards (shown as "clicks" in the admin). sendBeacon survives the navigation.
+  grid.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a.blog-card');
+    const slug = a && new URL(a.href).searchParams.get('slug');
+    if (slug) navigator.sendBeacon?.(`${root.dataset.api}/blogs/${encodeURIComponent(slug)}/click`);
+  });
   load();
 </script>

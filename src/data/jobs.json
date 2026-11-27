@@ -1,5 +1,23 @@
 [
   {
+    "_id": "6b0821630122da03dc0c3593",
+    "title": "Senior Graphic Designer / Art Director",
+    "location": "Hyderabad",
+    "type": "Full-time",
+    "description": "Job Summary\nWe are looking for a highly creative and experienced Senior Graphic Designer / Art Director with strong expertise in branding, visual communication, creative concepts, and design execution. The candidate should be capable of developing impactful brand identities, leading creative projects, and maintaining consistent visual aesthetics across digital and offline platforms.\n\nKey Responsibilities\n\t• Develop creative concepts, visual strategies, and brand identities.\n\t• Design logos, brand guidelines, menus, brochures, packaging, and marketing collaterals.\n\t• Create engaging social media creatives, digital advertisements, and campaign designs.\n\t• Lead creative direction for photoshoots, video shoots, and marketing campaigns.\n\t• Maintain consistent brand identity and visual quality across platforms.\n\t• Collaborate with marketing teams, content creators, and external agencies.\n\t• Guide junior designers and review creative outputs.\n\t• Use AI-powered creative tools to improve design and creative workflows.\n\t• Manage multiple projects and ensure timely delivery.\n\nRequired Skills & Qualifications\n\t• Proficiency in Adobe Photoshop, Illustrator, and InDesign.\n\t• Knowledge of After Effects and Premiere Pro is an advantage.\n\t• Strong understanding of typography, colour theory, layouts, and visual storytelling.\n\t• Experience in branding, creative campaigns, and art direction.\n\t• In depth Knowledge of AI creative tools.\n\t• Strong creative thinking, communication, and leadership skills.\n\t• Ability to manage projects independently.",
+    "requirements": [
+      "Preferred Experience",
+      "\t• Experience in hospitality, luxury, lifestyle, hotel, or F&B brands.",
+      "\t• Experience in creative agencies or branding studios.",
+      "\t• Strong portfolio showcasing branding, campaigns, and creative designs.",
+      "- Experience managing and guiding design teams."
+    ],
+    "isActive": true,
+    "postedAt": "2026-11-26T12:09:07.115Z",
+    "createdAt": "2026-11-26T12:09:07.116Z",
+    "updatedAt": "2026-11-26T12:09:07.116Z"
+  },
+  {
     "_id": "6aeb51cb26745e0e27b0e07a",
     "title": "Marketing Manager",
     "location": "Hyderabad",
@@ -21,8 +39,7 @@
     "isActive": true,
     "postedAt": "2026-11-04T15:39:55.079Z",
     "createdAt": "2026-11-04T15:39:55.080Z",
-    "updatedAt": "2026-11-04T15:39:55.080Z",
-    "__v": 0
+    "updatedAt": "2026-11-04T15:39:55.080Z"
   },
   {
     "_id": "699821c485dd2b21c1f3229f",
@@ -40,71 +57,7 @@
     "isActive": true,
     "postedAt": "2026-02-20T08:56:36.056Z",
     "createdAt": "2026-02-20T08:56:36.056Z",
-    "updatedAt": "2026-02-20T08:56:36.056Z",
-    "__v": 0
-  },
-  {
-    "_id": "6998214d85dd2b21c1f32299",
-    "title": "WhatsApp Automation Expert",
-    "location": "Hyderabad",
-    "type": "Full-time",
-    "description": "Experience: 2 Years\nLocation: Hyderabad (Full-Time)\n\nRole Objective:\nBuild high-converting WhatsApp funnels for client campaigns and retargeting.\n\nDeliverables:\nAutomation flow architecture\nConversion tracking dashboards\nMonthly broadcast plan\n\n\nKPIs:\nConversion rate\nResponse rate\nLead-to-sale ratio\n\n\nSalary Bandwidth:\n₹2,80,000 – ₹3,00,000 per annum\n\n",
-    "requirements": [
-      "Setup WhatsApp Business API campaigns",
-      "Design automation workflows (Lead → Nurture → Conversion)",
-      "CRM integration",
-      "Broadcast management",
-      "Performance tracking and optimization"
-    ],
-    "isActive": true,
-    "postedAt": "2026-02-20T08:54:37.223Z",
-    "createdAt": "2026-02-20T08:54:37.223Z",
-    "updatedAt": "2026-02-20T08:54:37.223Z",
-    "__v": 0
-  },
-  {
-    "_id": "699820dd85dd2b21c1f32293",
-    "title": "LinkedIn Growth Expert",
-    "location": "Hyderabad",
-    "type": "Full-time",
-    "description": "Experience: 3–5 Years\nLocation: Hyderabad (Full-Time)\n\nRole Objective:\nPosition Ira Hospitality and its leadership as hospitality thought leaders\n\nKPIs:\nProfile impressions growth\nConnection acceptance rate\nLead generation numbers\nEngagement per post\nConversion from inbound leads\n\n\nSalary Bandwidth:\n₹3,00,000 – ₹4,00,000 per annum\n",
-    "requirements": [
-      "Build personal branding strategy for founders/CEOs",
-      "Create high-performing LinkedIn posts and newsletters",
-      "Optimize profile positioning",
-      "Run LinkedIn organic growth campaigns",
-      "Generate inbound business leads",
-      "Content planning & ghostwriting",
-      "LinkedIn newsletter management",
-      "Outreach and lead funnel development",
-      "Analytics tracking & growth optimization"
-    ],
-    "isActive": true,
-    "postedAt": "2026-02-20T08:52:45.565Z",
-    "createdAt": "2026-02-20T08:52:45.566Z",
-    "updatedAt": "2026-02-20T08:52:45.566Z",
-    "__v": 0
-  },
-  {
-    "_id": "6998204085dd2b21c1f3228d",
-    "title": "YouTube Automation Expert",
-    "location": "Hyderabad",
-    "type": "Full-time",
-    "description": "Experience: 2–3 Years\nLocation: Hyderabad (Full-Time)\n\nRole Objective:\n\nSystemize YouTube growth using automation tools, keyword optimization, thumbnails, SEO, and analytics-driven publishing.\n\nDeliverables:\nChannel growth dashboard\nSEO content plan\nA/B testing results\nSEO-optimized publishing sheet\nMonthly analytics dashboard\nAutomation SOPs\n\nKPIs:\nSubscriber growth\nWatch hours increase\nMonetization growth\nRevenue growth\n\nTools:\nTubeBuddy, VidIQ, Google Analytics, YouTube Studio\n\nSalary Bandwidth:\n₹3,00,000 – ₹4,00,000 per annum\n\n\n\n",
-    "requirements": [
-      "Keyword research & competitor analysis",
-      "SEO optimization of titles, descriptions, thumbnails and tag optimization",
-      "Publishing workflow automation",
-      "CTR and watch time optimization through thumbnails",
-      "A/B testing titles and packaging",
-      "Build content publishing workflows",
-      "Monetization optimization (AdSense, brand integration, affiliate)"
-    ],
-    "isActive": true,
-    "postedAt": "2026-02-20T08:50:08.120Z",
-    "createdAt": "2026-02-20T08:50:08.121Z",
-    "updatedAt": "2026-02-20T08:50:08.121Z",
-    "__v": 0
+    "updatedAt": "2026-02-20T08:56:36.056Z"
   },
   {
     "_id": "69981c4a85dd2b21c1f32263",
@@ -125,8 +78,7 @@
     "isActive": true,
     "postedAt": "2026-02-20T08:33:14.157Z",
     "createdAt": "2026-02-20T08:33:14.158Z",
-    "updatedAt": "2026-02-20T08:46:57.907Z",
-    "__v": 1
+    "updatedAt": "2026-02-20T08:46:57.907Z"
   },
   {
     "_id": "69981bec85dd2b21c1f32258",
@@ -149,8 +101,7 @@
     "isActive": true,
     "postedAt": "2026-02-20T08:31:40.701Z",
     "createdAt": "2026-02-20T08:31:40.701Z",
-    "updatedAt": "2026-02-20T08:44:14.462Z",
-    "__v": 1
+    "updatedAt": "2026-02-20T08:44:14.462Z"
   },
   {
     "_id": "69981b4a85dd2b21c1f3223f",
@@ -172,28 +123,7 @@
     "isActive": true,
     "postedAt": "2026-02-20T08:28:58.404Z",
     "createdAt": "2026-02-20T08:28:58.405Z",
-    "updatedAt": "2026-02-20T08:39:08.235Z",
-    "__v": 1
-  },
-  {
-    "_id": "69981b0685dd2b21c1f32232",
-    "title": "Creative Director",
-    "location": "Hyderabad",
-    "type": "Full-time",
-    "description": " Experience: 3–5 Years\n Location: Hyderabad (Full-Time)\n Reports To: Founder / Strategy Head\n\nRole Objective: \n\nLead creative strategy across branding, advertising campaigns, digital content, and client brand identity systems.\n\nDeliverables: \n\nCampaign concept decks.\nBrand guideline documents.\nIntegrated campaign rollouts.\n\nKPIs: \n\nClient retention rate.\nCampaign performance metrics.\nCreative turnaround efficiency.\nAward submissions / industry recognition (if applicable).\n\nSalary Bandwidth (Hyderabad): \n₹3,00,000 – ₹5,00,000 per annum\n\n\n",
-    "requirements": [
-      "Own creative direction across multiple client accounts.",
-      "Develop brand positioning, visual systems, and campaign concepts.",
-      "Lead ideation for 360° campaigns (digital, print, outdoor, social).",
-      "Direct designers, editors, copywriters.",
-      "Present concepts to clients confidently.",
-      "Approve all major creative deliverables before release."
-    ],
-    "isActive": true,
-    "postedAt": "2026-02-20T08:27:50.593Z",
-    "createdAt": "2026-02-20T08:27:50.596Z",
-    "updatedAt": "2026-02-20T08:36:04.772Z",
-    "__v": 1
+    "updatedAt": "2026-02-20T08:39:08.235Z"
   },
   {
     "_id": "697b5578812df18515d9f460",
@@ -211,8 +141,7 @@
     "isActive": true,
     "postedAt": "2026-01-29T12:41:28.141Z",
     "createdAt": "2026-01-29T12:41:28.141Z",
-    "updatedAt": "2026-01-29T12:42:09.411Z",
-    "__v": 0
+    "updatedAt": "2026-01-29T12:42:09.411Z"
   },
   {
     "_id": "697b552b812df18515d9f45a",
@@ -229,8 +158,7 @@
     "isActive": true,
     "postedAt": "2026-01-29T12:40:11.973Z",
     "createdAt": "2026-01-29T12:40:11.973Z",
-    "updatedAt": "2026-01-29T12:43:10.778Z",
-    "__v": 1
+    "updatedAt": "2026-01-29T12:43:10.778Z"
   },
   {
     "_id": "697b54c3812df18515d9f44e",
@@ -256,8 +184,7 @@
     "isActive": true,
     "postedAt": "2026-01-29T12:38:27.852Z",
     "createdAt": "2026-01-29T12:38:27.853Z",
-    "updatedAt": "2026-01-29T12:38:27.853Z",
-    "__v": 0
+    "updatedAt": "2026-01-29T12:38:27.853Z"
   },
   {
     "_id": "697b5463812df18515d9f448",
@@ -281,8 +208,7 @@
     "isActive": true,
     "postedAt": "2026-01-29T12:36:51.125Z",
     "createdAt": "2026-01-29T12:36:51.125Z",
-    "updatedAt": "2026-01-29T12:36:51.125Z",
-    "__v": 0
+    "updatedAt": "2026-01-29T12:36:51.125Z"
   },
   {
     "_id": "697b5429812df18515d9f442",
@@ -304,8 +230,7 @@
     "isActive": true,
     "postedAt": "2026-01-29T12:35:53.338Z",
     "createdAt": "2026-01-29T12:35:53.338Z",
-    "updatedAt": "2026-01-29T12:35:53.338Z",
-    "__v": 0
+    "updatedAt": "2026-01-29T12:35:53.338Z"
   },
   {
     "_id": "697b5376812df18515d9f43c",
@@ -327,8 +252,7 @@
     "isActive": true,
     "postedAt": "2026-01-29T12:32:54.452Z",
     "createdAt": "2026-01-29T12:32:54.453Z",
-    "updatedAt": "2026-01-29T12:32:54.453Z",
-    "__v": 0
+    "updatedAt": "2026-01-29T12:32:54.453Z"
   },
   {
     "_id": "697b533a812df18515d9f436",
@@ -354,8 +278,7 @@
     "isActive": true,
     "postedAt": "2026-01-29T12:31:54.249Z",
     "createdAt": "2026-01-29T12:31:54.250Z",
-    "updatedAt": "2026-01-29T12:31:54.250Z",
-    "__v": 0
+    "updatedAt": "2026-01-29T12:31:54.250Z"
   },
   {
     "_id": "697b52ae812df18515d9f424",
@@ -382,8 +305,7 @@
     "isActive": true,
     "postedAt": "2026-01-29T12:29:34.387Z",
     "createdAt": "2026-01-29T12:29:34.387Z",
-    "updatedAt": "2026-01-29T12:30:30.313Z",
-    "__v": 1
+    "updatedAt": "2026-01-29T12:30:30.313Z"
   },
   {
     "_id": "697a26c70b696f73fb1d814c",
@@ -411,8 +333,7 @@
     "isActive": true,
     "postedAt": "2026-01-28T15:09:59.262Z",
     "createdAt": "2026-01-28T15:09:59.262Z",
-    "updatedAt": "2026-01-29T12:09:25.389Z",
-    "__v": 4
+    "updatedAt": "2026-01-29T12:09:25.389Z"
   },
   {
     "_id": "697a24db0b696f73fb1d8146",
@@ -439,8 +360,7 @@
     "isActive": true,
     "postedAt": "2026-01-28T15:01:47.264Z",
     "createdAt": "2026-01-28T15:01:47.264Z",
-    "updatedAt": "2026-01-29T12:09:17.369Z",
-    "__v": 4
+    "updatedAt": "2026-01-29T12:09:17.369Z"
   },
   {
     "_id": "697a24040b696f73fb1d8140",
@@ -457,8 +377,7 @@
     "isActive": true,
     "postedAt": "2026-01-28T14:58:12.507Z",
     "createdAt": "2026-01-28T14:58:12.508Z",
-    "updatedAt": "2026-01-30T04:56:19.910Z",
-    "__v": 4
+    "updatedAt": "2026-01-30T04:56:19.910Z"
   },
   {
     "_id": "697a23970b696f73fb1d813a",
@@ -475,8 +394,7 @@
     "isActive": true,
     "postedAt": "2026-01-28T14:56:23.222Z",
     "createdAt": "2026-01-28T14:56:23.223Z",
-    "updatedAt": "2026-01-30T04:57:33.281Z",
-    "__v": 4
+    "updatedAt": "2026-01-30T04:57:33.281Z"
   },
   {
     "_id": "697a22fa0b696f73fb1d8134",
@@ -503,8 +421,7 @@
     "isActive": true,
     "postedAt": "2026-01-28T14:53:46.016Z",
     "createdAt": "2026-01-28T14:53:46.016Z",
-    "updatedAt": "2026-01-29T12:09:54.228Z",
-    "__v": 3
+    "updatedAt": "2026-01-29T12:09:54.228Z"
   },
   {
     "_id": "697a1ff90b696f73fb1d80e8",
@@ -526,8 +443,7 @@
     "isActive": true,
     "postedAt": "2026-01-28T14:40:57.762Z",
     "createdAt": "2026-01-28T14:40:57.762Z",
-    "updatedAt": "2026-01-29T12:10:03.088Z",
-    "__v": 5
+    "updatedAt": "2026-01-29T12:10:03.088Z"
   },
   {
     "_id": "697a1f620b696f73fb1d80e2",
@@ -553,8 +469,7 @@
     "isActive": true,
     "postedAt": "2026-01-28T14:38:26.915Z",
     "createdAt": "2026-01-28T14:38:26.915Z",
-    "updatedAt": "2026-01-29T12:10:12.867Z",
-    "__v": 3
+    "updatedAt": "2026-01-29T12:10:12.867Z"
   },
   {
     "_id": "697a1d3f0b696f73fb1d80bc",
@@ -591,8 +506,7 @@
     "isActive": true,
     "postedAt": "2026-01-28T14:29:19.019Z",
     "createdAt": "2026-01-28T14:29:19.019Z",
-    "updatedAt": "2026-01-29T12:10:21.405Z",
-    "__v": 6
+    "updatedAt": "2026-01-29T12:10:21.405Z"
   },
   {
     "_id": "697a1b700b696f73fb1d807b",
@@ -619,8 +533,7 @@
     "isActive": true,
     "postedAt": "2026-01-28T14:21:36.091Z",
     "createdAt": "2026-01-28T14:21:36.091Z",
-    "updatedAt": "2026-01-29T12:10:31.755Z",
-    "__v": 4
+    "updatedAt": "2026-01-29T12:10:31.755Z"
   },
   {
     "_id": "697a1a1a0b696f73fb1d8075",
@@ -648,8 +561,7 @@
     "isActive": true,
     "postedAt": "2026-01-28T14:15:54.596Z",
     "createdAt": "2026-01-28T14:15:54.596Z",
-    "updatedAt": "2026-01-29T12:10:46.245Z",
-    "__v": 4
+    "updatedAt": "2026-01-29T12:10:46.245Z"
   },
   {
     "_id": "697a16de0b696f73fb1d8042",
@@ -669,7 +581,6 @@
     "isActive": true,
     "postedAt": "2026-01-28T14:02:06.913Z",
     "createdAt": "2026-01-28T14:02:06.914Z",
-    "updatedAt": "2026-01-29T12:23:49.187Z",
-    "__v": 3
+    "updatedAt": "2026-01-29T12:23:49.187Z"
   }
 ]

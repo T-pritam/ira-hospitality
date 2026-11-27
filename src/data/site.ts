@@ -27,7 +27,8 @@ export const site = {
     instagram: 'https://www.instagram.com/ira.hospitality/',
     facebook: 'https://www.facebook.com/profile.php?id=61972653785981',
   },
-  apiBase: import.meta.env.PUBLIC_API_BASE || 'https://ira-zkxr.onrender.com/api',
+  // The IRA admin's API, e.g. https://admin.<domain>/api (set per environment; see .env.example)
+  apiBase: (import.meta.env.PUBLIC_API_BASE || '').replace(/\/$/, ''),
 };
 
 export const mainNav = [

@@ -10,7 +10,7 @@ Marketing site for **IRA Hospitality**, a Hyderabad hospitality consulting, bran
 ```bash
 npm install
 npm run dev                      # http://localhost:4321
-npm run build                    # prebuild syncs careers from the API (never fails), then builds dist/
+npm run build                    # prebuild syncs jobs + projects from the admin API (never fails), then builds dist/
 npm run preview                  # serve dist/
 node scripts/check-links.mjs     # verify every internal link/asset in dist/ (run after build)
 node scripts/prep-assets.mjs     # regenerate trimmed logos, favicons, og-image from src/assets/img
@@ -22,7 +22,7 @@ Astro 5 (static output, `format: 'directory'`, `site: https://www.irahospitality
 
 ## Layout
 ```
-src/data/        content: site.ts (contact, nav), projects.ts, services.ts, people.ts (founders, testimonials, client names), jobs.ts + jobs.json, images.ts (glob of src/assets/img)
+src/data/        content: site.ts (contact, nav), projects.ts + projects.json, services.ts, people.ts (founders, testimonials, client names), jobs.ts + jobs.json, images.ts (glob of src/assets/img + pic() for admin-uploaded images)
 src/pages/       index, about, contact, blogs, blog/ (post via ?slug=), projects/[slug], services/[slug], careers/[id], careers/apply/[id], privacy-policy, terms-conditions, 404
 src/components/  Header (floating glass bar + frosted mobile menu), Footer, SEO (meta, OG, JSON-LD), PageHero, CtaBand, ProjectCard, FounderCard, ContactForm, Button, Icon (inline SVG set)
 src/layouts/Base.astro   head, preloader (home only, once per session), header/footer, back-to-top
@@ -76,11 +76,14 @@ The old site is the source for **content and page flow only**. Its look (black c
 - SplitText must keep `aria: 'none'` (otherwise it adds `aria-label` to `<p>`/`<h*>`, which fails Lighthouse).
 - Lenis lives at `window.__lenis`. Use `lenis.scrollTo(..., { immediate: true })` when scripting scroll in tests.
 
-## Forms and API
-The forms post to the existing backend (`PUBLIC_API_BASE`, default `https://ira-zkxr.onrender.com/api`); payloads are documented in HANDOFF. The backend's CORS policy only allows the production domain, so **forms and the blog fail on localhost by design**. Test with a mocked `window.fetch`; never submit real data to the client's backend.
+## Forms, content and API
+Projects, job openings, blog posts, enquiries and applications are managed in the **IRA admin** (separate repo `ira-admin`, deployed on its own subdomain). The site talks to its public API at `PUBLIC_API_BASE` (no default; set it per environment, see `.env.example`).
+- **Build time:** `scripts/sync-content.mjs` (prebuild) saves `GET /jobs` to `src/data/jobs.json` and `GET /projects` to `src/data/projects.json`. If the API is down or `PUBLIC_API_BASE` is unset, the committed snapshot is used and the build still succeeds. Projects/jobs changed in the admin reach the site through a rebuild (the admin can call the site's deploy hook).
+- **Run time (browser):** contact form `POST /contacts`; applications upload the resume straight to storage (`POST /applications/resume-upload`, then `PUT` to the signed URL) and then `POST /applications` (JSON with `resumeKey`); blog list/post `GET /blogs`, `GET /blogs/:slug?incrementView=` (first view per browser only), card clicks `POST /blogs/:slug/click` via `sendBeacon`.
+- The admin's `CORS_ORIGINS` must include the site's origin (and staging/localhost when testing); the private storage bucket's CORS must allow `PUT` from the same origins. Never submit test data to the production admin.
 
 ## Images
-Originals are in `src/assets/img/` (54 files from the old site, the highest resolution that exists). Use `<Picture>` from `astro:assets` with `formats={['avif','webp']}` and sensible `widths`/`sizes`. To add a project image: drop the file in `src/assets/img/`, then reference its file name in `src/data/projects.ts` (`gallery` items take `span: 'full' | 'half'`; half-width runs render as masonry).
+Site images (founders, about, testimonials) are in `src/assets/img/`. **Project images are uploaded in the admin** and served from object storage; `pic()` in `src/data/images.ts` turns either kind into `<Picture>` props, and Astro downloads and optimises the remote ones at build time (hosts are allowed automatically from `projects.json` in `astro.config.mjs`). Use `<Picture {...pic(src)} formats={['avif','webp']} …>` with sensible `widths`/`sizes`. Gallery items have `span: 'full' | 'half'` (set in the admin); half-width runs render as masonry. The home hero ring is built from the published projects (covers first, then gallery images, up to 14).
 
 ## Quality bar (keep it)
 - Lighthouse in the high 90s on mobile and 100 on desktop, with accessibility and SEO at 100 (the only accepted accessibility flag is the `data-words` statement sampled mid-animation).

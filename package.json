@@ -7,8 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "sync-jobs": "node scripts/sync-jobs.mjs",
-    "prebuild": "node scripts/sync-jobs.mjs"
+    "prebuild": "node scripts/sync-content.mjs",
+    "sync-content": "node scripts/sync-content.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.2.1",

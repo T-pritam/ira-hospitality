@@ -44,7 +44,10 @@ Rebuild irahospitality.co.in from scratch. The agency told the client the new si
 | "Back to top" is a small glass button (bottom-right) | The vertical page label from the old site was dropped in v2. |
 | No invented copy | Section intros are either the client's own lines or neutral UI text. |
 
-## Backend facts (found in the old site's JS bundle)
+## Backend (27 Nov 2026): new IRA admin
+The old Render/MongoDB backend is replaced by the **IRA admin** (repo `ira-admin`: Next.js + Postgres + S3-compatible storage). All data from the old admin (jobs, enquiries, ~4,500 applications with resumes) was migrated. The site now reads `PUBLIC_API_BASE` (no default) and the projects are managed in the admin (`src/data/projects.json` is the build snapshot). Details: "Forms, content and API" in `CLAUDE.md`, and `ira-admin/README.md`.
+
+## Old backend facts (historical, found in the old site's JS bundle)
 - API base: `https://ira-zkxr.onrender.com/api` (Render; can cold-start slowly, so forms use a 60 s timeout and a "server waking up" note).
 - `POST /contacts`: JSON `{ name, email, phone, message, source }`, where `source` is `home_page` or `contact_page`.
 - `POST /applications`: multipart `{ jobId, fullName, email, phone, education (JSON), experience (JSON), skills (JSON), resume (file, ≤ 5 MB, pdf/doc/docx) }`.

@@ -14,3 +14,15 @@ export function img(name: string): ImageMetadata {
   if (!found) throw new Error(`Missing image: ${name}`);
   return found;
 }
+
+/** A local file name from src/assets/img, or an image uploaded in the admin (object storage URL). */
+export type ImageSrc = string | { url: string; width: number; height: number };
+
+/**
+ * Props for <Picture>/getImage() from either kind of image. Admin uploads are
+ * remote: Astro downloads and optimises them at build time (AVIF/WebP, srcset),
+ * exactly like local files, as long as their host is allowed in astro.config.
+ */
+export function pic(src: ImageSrc): { src: ImageMetadata } | { src: string; width: number; height: number } {
+  return typeof src === 'string' ? { src: img(src) } : { src: src.url, width: src.width, height: src.height };
+}

@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import FounderCard from '../components/FounderCard.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { img } from '../data/images';
+import { img, pic, type ImageSrc } from '../data/images';
 import { services } from '../data/services';
 import { projects } from '../data/projects';
 import { founders, testimonials, clientNames } from '../data/people';
@@ -17,22 +17,25 @@ const half = Math.ceil(clientNames.length / 2);
 const clientRows = [clientNames.slice(0, half), clientNames.slice(half)];
 
 // Client work arranged around a slowly turning ring. Each card links to its project.
-const ring = [
-  { src: 'indian-durbar-16.jpg', slug: 'indian-durbar', name: 'Indian Durbar' },
-  { src: 'dessert-kart-4.jpg', slug: 'dessert-kart', name: 'Dessert Kart' },
-  { src: 'og-green-5.jpg', slug: 'og-green', name: 'OG Green' },
-  { src: 'unamas-thumbnail.jpg', slug: 'unamas', name: 'Unamas' },
-  { src: 'iris-trident-pune-1.jpg', slug: 'iris-trident-pune', name: 'Iris, Trident Pune' },
-  { src: 'say-cheese-pi7-image-tool-1.jpg', slug: 'say-cheese', name: 'Say Cheese' },
-  { src: 'nest-wall.jpg', slug: 'nest', name: 'Nest' },
-  { src: 'baked-daily-thumbnail.jpg', slug: 'baked-daily', name: 'Baked Daily' },
-  { src: 'indian-durbar-1.jpg', slug: 'indian-durbar', name: 'Indian Durbar' },
-  { src: 'dessert-kart-1.jpg', slug: 'dessert-kart', name: 'Dessert Kart' },
-  { src: 'og-green-1.jpg', slug: 'og-green', name: 'OG Green' },
-  { src: 'unamas-17.jpg', slug: 'unamas', name: 'Unamas' },
-  { src: 'iris-trident-pune-2.jpg', slug: 'iris-trident-pune', name: 'Iris, Trident Pune' },
-  { src: 'say-cheese-pi7-image-tool.jpg', slug: 'say-cheese', name: 'Say Cheese' },
-];
+// Built from the projects published in the admin, in their admin order: every
+// project's cover first, then further gallery images until the ring holds 14.
+const RING_SIZE = 14;
+const ring: { src: ImageSrc; slug: string; name: string }[] = [];
+const ringName = (p: (typeof projects)[number]) => p.name.split(' | ')[0];
+const seen = new Set<string>();
+const key = (s: ImageSrc) => (typeof s === 'string' ? s : s.url);
+for (const p of projects) if (p.cover && ring.length < RING_SIZE) { ring.push({ src: p.cover, slug: p.slug, name: ringName(p) }); seen.add(key(p.cover)); }
+for (let round = 0; ring.length < RING_SIZE && round < 12; round++) {
+  let added = false;
+  for (const p of projects) {
+    const extra = p.gallery.map((g) => g.src).filter((s) => !seen.has(key(s)))[0];
+    if (!extra || ring.length >= RING_SIZE) continue;
+    ring.push({ src: extra, slug: p.slug, name: ringName(p) });
+    seen.add(key(extra));
+    added = true;
+  }
+  if (!added) break;
+}
 // The studio's real coordinates, set like a masthead detail
 const coords = `${site.geo.lat.toFixed(4)}° N, ${site.geo.lng.toFixed(4)}° E`;
 ---
@@ -69,7 +72,7 @@ const coords = `${site.geo.lat.toFixed(4)}° N, ${site.geo.lng.toFixed(4)}° E`;
         <div class="ring__spin">
           {ring.map((f, i) => (
             <a class="ring__card" style={`--i:${i}`} href={`/projects/${f.slug}/`} data-cursor="View" aria-label={`${f.name}: view project`} draggable="false">
-              <Picture src={img(f.src)} alt="" widths={[240, 360, 520]} sizes="(min-width: 800px) 17vw, 42vw" formats={['avif', 'webp']} loading={i < 3 || i > ring.length - 3 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} draggable="false" />
+              <Picture {...pic(f.src)} alt="" widths={[240, 360, 520]} sizes="(min-width: 800px) 17vw, 42vw" formats={['avif', 'webp']} loading={i < 3 || i > ring.length - 3 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} draggable="false" />
               <span class="ring__cap" aria-hidden="true">{f.name}</span>
             </a>
           ))}

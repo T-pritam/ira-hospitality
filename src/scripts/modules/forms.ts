@@ -1,10 +1,11 @@
-// Contact + career application forms.
-// Same endpoints and payloads as the current live site, so the existing backend keeps working:
-//   POST {api}/contacts      JSON  { name, email, phone, message, source }
-//   POST {api}/applications  multipart { jobId, fullName, email, phone, education, experience, skills, resume }
+// Contact + career application forms, posting to the IRA admin API (PUBLIC_API_BASE):
+//   POST {api}/contacts                      JSON { name, email, phone, message, source }
+//   POST {api}/applications/resume-upload    JSON { fileName, size } -> { key, uploadUrl, headers }
+//   PUT  <uploadUrl>                         the resume file, straight to private storage
+//   POST {api}/applications                  JSON { jobId, fullName, email, phone, education[], experience[], skills[], resumeKey }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const TIMEOUT_MS = 60000; // the backend can take a while to wake up
+const TIMEOUT_MS = 60000; // generous: a 5 MB resume on a slow mobile connection
 
 type FieldEl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
@@ -93,13 +94,19 @@ function setLoading(form: HTMLFormElement, loading: boolean) {
   }
 }
 
+class ApiError extends Error {}
+
 async function send(url: string, init: RequestInit, onSlow: () => void) {
   const ctrl = new AbortController();
   const slow = setTimeout(onSlow, 7000);
   const kill = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
   try {
     const res = await fetch(url, { ...init, signal: ctrl.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) {
+      // Show the server's own message for input problems (e.g. "Please upload a PDF, DOC or DOCX file").
+      const msg = res.status < 500 ? ((await res.json().catch(() => ({}))) as { message?: string }).message : '';
+      throw new ApiError(msg || `HTTP ${res.status}`);
+    }
     return res;
   } finally {
     clearTimeout(slow);
@@ -133,7 +140,7 @@ function initContact(form: HTMLFormElement) {
           message: String(data.get('message')).trim(),
           source: form.dataset.source || 'contact_page',
         }),
-      }, () => status(form, 'success', 'Still sending, our server is waking up. This can take a few seconds…'));
+      }, () => status(form, 'success', 'Still sending, this can take a few seconds on a slow connection…'));
       form.reset();
       form.querySelectorAll('.has-error').forEach((f) => f.classList.remove('has-error'));
       status(form, 'success', 'Message sent successfully! We’ll get back to you soon.');
@@ -244,25 +251,39 @@ function initApplication(form: HTMLFormElement) {
       Array.from(form.querySelectorAll<HTMLElement>(`${sel} .repeat-block`)).map((b) =>
         Object.fromEntries(keys.map((k) => [k, (b.querySelector<HTMLInputElement>(`[data-key="${k}"]`)?.value || '').trim()])));
 
-    const fd = new FormData();
-    fd.append('jobId', form.dataset.jobId!);
-    fd.append('fullName', (form.elements.namedItem('fullName') as HTMLInputElement).value.trim());
-    fd.append('email', (form.elements.namedItem('email') as HTMLInputElement).value.trim());
-    fd.append('phone', (form.elements.namedItem('phone') as HTMLInputElement).value.trim());
-    fd.append('education', JSON.stringify(rows('[data-repeat="education"]', ['degree', 'specialization', 'institution'])));
-    fd.append('experience', JSON.stringify(rows('[data-repeat="experience"]', ['role', 'company', 'startDate', 'endDate'])));
-    fd.append('skills', JSON.stringify(skills));
-    fd.append('resume', file.files![0]);
+    const resume = file.files![0];
+    const endpoint = form.dataset.endpoint!;
+    const json = { 'Content-Type': 'application/json', Accept: 'application/json' };
+    const slowNote = () => status(form, 'success', 'Still sending, this can take a few seconds on a slow connection…');
 
     setLoading(form, true);
     try {
-      await send(form.dataset.endpoint!, { method: 'POST', body: fd },
-        () => status(form, 'success', 'Still uploading, our server is waking up. This can take a few seconds…'));
+      // 1) short-lived upload link, 2) resume straight to storage, 3) the application itself
+      const up = await (await send(`${endpoint}/resume-upload`, {
+        method: 'POST', headers: json, body: JSON.stringify({ fileName: resume.name, size: resume.size }),
+      }, slowNote)).json() as { key: string; uploadUrl: string; headers: Record<string, string> };
+      await send(up.uploadUrl, { method: 'PUT', headers: up.headers, body: resume }, slowNote);
+      await send(endpoint, {
+        method: 'POST',
+        headers: json,
+        body: JSON.stringify({
+          jobId: form.dataset.jobId!,
+          fullName: (form.elements.namedItem('fullName') as HTMLInputElement).value.trim(),
+          email: (form.elements.namedItem('email') as HTMLInputElement).value.trim(),
+          phone: (form.elements.namedItem('phone') as HTMLInputElement).value.trim(),
+          education: rows('[data-repeat="education"]', ['degree', 'specialization', 'institution']),
+          experience: rows('[data-repeat="experience"]', ['role', 'company', 'startDate', 'endDate']),
+          skills,
+          resumeKey: up.key,
+        }),
+      }, slowNote);
       form.hidden = true;
       const done = document.querySelector<HTMLElement>('[data-application-done]');
       if (done) { done.hidden = false; done.focus(); }
-    } catch {
-      status(form, 'error', 'Failed to submit application. Please try again.');
+    } catch (err) {
+      status(form, 'error', err instanceof ApiError && !/^HTTP \d+$/.test(err.message)
+        ? `${err.message}. Please check and try again.`.replace('..', '.')
+        : 'Failed to submit application. Please try again.');
       form.querySelector<HTMLElement>('[data-status]')?.focus();
     } finally {
       setLoading(form, false);
