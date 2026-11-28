@@ -13,6 +13,13 @@ try {
 
 const API = (process.env.PUBLIC_API_BASE || '').replace(/\/$/, '');
 
+// Build stamp: the admin reads /build.json from the live site to know when a
+// rebuild it requested is live (any build that started after a change includes it).
+await writeFile(new URL('../public/build.json', import.meta.url), JSON.stringify({
+  builtAt: new Date().toISOString(),
+  commit: process.env.VERCEL_GIT_COMMIT_SHA || process.env.COMMIT_REF || null,
+}) + '\n');
+
 async function get(path) {
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 45000);
