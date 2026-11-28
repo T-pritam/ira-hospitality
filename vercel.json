@@ -37,17 +37,5 @@
         }
       ]
     }
-  ],
-  "redirects": [
-    {
-      "source": "/admin",
-      "destination": "https://admin.irahospitality.co.in/",
-      "permanent": false
-    },
-    {
-      "source": "/admin/:path*",
-      "destination": "https://admin.irahospitality.co.in/",
-      "permanent": false
-    }
   ]
 }

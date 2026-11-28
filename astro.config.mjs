@@ -26,7 +26,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Application forms are utility pages, keep them out of the sitemap
-      filter: (page) => !page.includes('/careers/apply/') && !page.includes('/404'),
+      filter: (page) => !page.includes('/careers/apply/') && !page.includes('/404') && !/\/admin\/?$/.test(page),
     }),
   ],
   image: { responsiveStyles: false, remotePatterns: mediaHosts() },

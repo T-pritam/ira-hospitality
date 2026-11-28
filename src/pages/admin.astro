@@ -1,0 +1,20 @@
+---
+// The old site's admin lived at /admin. Send bookmarks to the new admin, whose
+// address comes from PUBLIC_API_BASE (https://admin.<domain>/api -> https://admin.<domain>/).
+import { site } from '../data/site';
+const adminUrl = site.apiBase ? site.apiBase.replace(/\/api$/, '') + '/' : '';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>IRA Admin</title>
+    {adminUrl && <meta http-equiv="refresh" content={`0; url=${adminUrl}`} />}
+    {adminUrl && <script is:inline define:vars={{ adminUrl }}>location.replace(adminUrl);</script>}
+  </head>
+  <body style="font-family:system-ui,sans-serif;padding:3rem">
+    {adminUrl ? <p>The admin has moved to <a href={adminUrl}>{adminUrl}</a>.</p> : <p>The admin is not configured for this site.</p>}
+  </body>
+</html>
