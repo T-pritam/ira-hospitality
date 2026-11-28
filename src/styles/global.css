@@ -844,6 +844,40 @@ html:not(.motion-ready) .nav-desktop a[aria-current='page'] { background: rgb(0 
 .inline-add { display: flex; gap: 0.75rem; align-items: end; }
 .inline-add .field { flex: 1; }
 .inline-add .btn { min-height: 3.25rem; }
+.form__row--3, .form__row--4 { display: grid; gap: 1rem; }
+@media (min-width: 640px) { .form__row--3, .form__row--4 { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 900px) { .form__row--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Application form: compact */
+.apply-form .form, .apply-form .form__row { gap: 1rem; }
+.apply-form .field { gap: 0.35rem; }
+.apply-form .field input { padding: 0.7rem 0.9rem; font-size: 1rem; border-radius: 0.75rem; }
+.apply-form .field__error { min-height: 0; }
+.apply-form .field__error:empty { display: none; }
+/* a fieldset puts its own top padding below the legend; float it into the box instead */
+.apply-form .form-section > legend { float: left; width: 100%; padding: 0; }
+.apply-form .form-section > legend + * { clear: both; }
+.apply-form .fieldset-title { font-size: 1.1rem; margin-bottom: 1rem; }
+.apply-form .form-section + .form-section { margin-top: 1.75rem; padding-top: 1.75rem; }
+.apply-form .repeat-block { gap: 1rem; padding: 1rem 1rem 1.1rem; background: none; border: 1px solid var(--gray-200); border-radius: 1rem; }
+.apply-form .repeat-block:has(.repeat-remove:not([hidden])) { padding-top: 2.4rem; }
+.apply-form .repeat-remove { top: 0.45rem; right: 0.5rem; padding: 0.3rem 0.6rem; }
+.apply-form .add-more { padding: 0.6rem 0 0; }
+.apply-form .inline-add .btn { min-height: 2.85rem; }
+.apply-form .dropzone { grid-auto-flow: column; justify-content: start; place-items: center start; gap: 0.9rem; text-align: left; padding: 1rem 1.25rem; border-radius: 1rem; }
+.apply-form .dropzone svg { width: 1.5rem; height: 1.5rem; }
+.dropzone__text { display: grid; gap: 0.15rem; }
+.field:has(input[type=file]:focus-visible) .dropzone { outline: 2px solid var(--orange); outline-offset: 3px; }
+.field.has-file .dropzone { display: none; }
+.file-chip { display: flex; align-items: center; gap: 0.85rem; padding: 0.75rem 0.75rem 0.75rem 0.85rem; border-radius: 1rem; border: 1px solid var(--gray-200); background: var(--white); }
+.file-chip[hidden] { display: none; }
+.file-chip__type { flex: none; display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 0.6rem; background: rgb(255 105 0 / 0.1); color: var(--orange-text); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em; }
+.file-chip__meta { display: grid; min-width: 0; flex: 1; }
+.file-chip__meta strong { font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-chip__meta small { color: var(--muted); font-size: var(--fs-label); }
+.file-chip__btn, .field label.file-chip__btn { flex: none; cursor: pointer; font-size: var(--fs-label); font-weight: 500; padding: 0.45rem 0.8rem; border-radius: 999px; color: var(--gray-700); background: var(--soft); transition: background-color 0.2s, color 0.2s; }
+.file-chip__btn:hover { background: var(--gray-100); color: var(--black); }
+.file-chip__btn--remove:hover { background: rgb(255 100 103 / 0.12); color: var(--error-on-light); }
 
 /* ---------- Blog ---------- */
 .blog-grid { display: grid; gap: clamp(2rem, 4vw, 3rem) clamp(1rem, 2vw, 1.5rem); }

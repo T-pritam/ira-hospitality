@@ -30,16 +30,16 @@ const { job } = Astro.props;
         <Button href="/careers/">Back to careers</Button>
       </div>
 
-      <form class="form-card" data-form="application" data-job-id={job.id} data-endpoint={`${site.apiBase}/applications`} novalidate aria-label={`Application for ${job.title}`}>
+      <form class="form-card apply-form" data-form="application" data-job-id={job.id} data-endpoint={`${site.apiBase}/applications`} novalidate aria-label={`Application for ${job.title}`}>
         <fieldset class="form-section" style="border:0;padding:0">
           <legend class="fieldset-title">Personal information</legend>
           <div class="form">
-            <div class="field">
-              <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
-              <input id="fullName" name="fullName" type="text" autocomplete="name" required data-label="Full Name" />
-              <span class="field__line"></span>
-            </div>
-            <div class="form__row form__row--2">
+            <div class="form__row form__row--3">
+              <div class="field">
+                <label for="fullName">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input id="fullName" name="fullName" type="text" autocomplete="name" required data-label="Full Name" />
+                <span class="field__line"></span>
+              </div>
               <div class="field">
                 <label for="email">Email <span class="req" aria-hidden="true">*</span></label>
                 <input id="email" name="email" type="email" autocomplete="email" required data-label="Email" />
@@ -61,11 +61,11 @@ const { job } = Astro.props;
           <template>
             <div class="repeat-block">
               <button type="button" class="repeat-remove">Remove</button>
-              <div class="form__row form__row--2">
+              <div class="form__row form__row--3">
                 <div class="field"><label for="degree">Degree <span class="req" aria-hidden="true">*</span></label><input id="degree" type="text" placeholder="e.g. B.Sc. Hospitality" required data-key="degree" data-label="Degree" /><span class="field__line"></span></div>
                 <div class="field"><label for="spec">Specialization <span class="req" aria-hidden="true">*</span></label><input id="spec" type="text" placeholder="e.g. Culinary Arts" required data-key="specialization" data-label="Specialization" /><span class="field__line"></span></div>
+                <div class="field"><label for="inst">Institution <span class="req" aria-hidden="true">*</span></label><input id="inst" type="text" placeholder="e.g. University name" required data-key="institution" data-label="Institution" /><span class="field__line"></span></div>
               </div>
-              <div class="field"><label for="inst">Institution <span class="req" aria-hidden="true">*</span></label><input id="inst" type="text" placeholder="e.g. University name" required data-key="institution" data-label="Institution" /><span class="field__line"></span></div>
             </div>
           </template>
         </fieldset>
@@ -77,11 +77,9 @@ const { job } = Astro.props;
           <template>
             <div class="repeat-block">
               <button type="button" class="repeat-remove">Remove</button>
-              <div class="form__row form__row--2">
+              <div class="form__row form__row--4">
                 <div class="field"><label for="role">Role <span class="req" aria-hidden="true">*</span></label><input id="role" type="text" placeholder="e.g. Commis Chef" required data-key="role" data-label="Role" /><span class="field__line"></span></div>
                 <div class="field"><label for="company">Company <span class="req" aria-hidden="true">*</span></label><input id="company" type="text" placeholder="e.g. Hotel name" required data-key="company" data-label="Company" /><span class="field__line"></span></div>
-              </div>
-              <div class="form__row form__row--2">
                 <div class="field"><label for="start">Start date <span class="req" aria-hidden="true">*</span></label><input id="start" type="month" required data-key="startDate" data-label="Start date" /><span class="field__line"></span></div>
                 <div class="field"><label for="end">End date <span class="req" aria-hidden="true">*</span></label><input id="end" type="month" required data-key="endDate" data-label="End date" /><span class="field__line"></span></div>
               </div>
@@ -105,13 +103,20 @@ const { job } = Astro.props;
 
         <fieldset class="form-section" style="border:0;padding-inline:0;padding-bottom:0">
           <legend class="fieldset-title">Resume</legend>
-          <div class="field">
+          <div class="field" data-file-field>
             <label for="resume" class="dropzone" data-dropzone>
               <Icon name="upload" />
-              <span><strong>Click to upload</strong> or drag your resume here <span class="req" aria-hidden="true">*</span></span>
-              <small>PDF, DOC or DOCX, max 5 MB</small>
-              <small data-file-name style="color:var(--black);font-weight:600"></small>
+              <span class="dropzone__text">
+                <span><strong>Upload your resume</strong> or drag it here <span class="req" aria-hidden="true">*</span></span>
+                <small>PDF, DOC or DOCX, max 5 MB</small>
+              </span>
             </label>
+            <div class="file-chip" data-file-chip hidden>
+              <span class="file-chip__type" data-file-type>PDF</span>
+              <span class="file-chip__meta"><strong data-file-name></strong><small data-file-size></small></span>
+              <label for="resume" class="file-chip__btn">Replace</label>
+              <button type="button" class="file-chip__btn file-chip__btn--remove" data-file-remove>Remove<span class="sr-only"> resume</span></button>
+            </div>
             <input id="resume" name="resume" type="file" accept=".pdf,.doc,.docx" required class="sr-only" data-label="Resume" />
           </div>
         </fieldset>

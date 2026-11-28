@@ -218,17 +218,34 @@ function initApplication(form: HTMLFormElement) {
   // Resume
   const file = form.querySelector<HTMLInputElement>('input[type=file]')!;
   const drop = form.querySelector<HTMLElement>('[data-dropzone]')!;
+  const fileField = form.querySelector<HTMLElement>('[data-file-field]')!;
+  const chip = form.querySelector<HTMLElement>('[data-file-chip]')!;
   const fileName = form.querySelector<HTMLElement>('[data-file-name]')!;
+  const fileSize = form.querySelector<HTMLElement>('[data-file-size]')!;
+  const fileType = form.querySelector<HTMLElement>('[data-file-type]')!;
+  const fmtSize = (b: number) => (b < 1024 * 1024 ? `${Math.max(1, Math.round(b / 1024))} KB` : `${(b / 1024 / 1024).toFixed(1)} MB`);
   const checkFile = () => {
     const f = file.files?.[0];
     let msg = '';
     if (f && f.size > 5 * 1024 * 1024) msg = 'Resume must be 5 MB or smaller';
     else if (f && !/\.(pdf|docx?)$/i.test(f.name)) msg = 'Please upload a PDF, DOC or DOCX file';
     if (msg) { file.value = ''; }
-    fileName.textContent = file.files?.[0] ? `Selected: ${file.files[0].name}` : '';
+    const ok = file.files?.[0];
+    chip.hidden = !ok;
+    fileField.classList.toggle('has-file', !!ok);
+    if (ok) {
+      fileName.textContent = ok.name;
+      fileSize.textContent = fmtSize(ok.size);
+      fileType.textContent = (ok.name.split('.').pop() || 'file').toUpperCase();
+    }
     setError(file, msg);
   };
   file.addEventListener('change', checkFile);
+  form.querySelector('[data-file-remove]')?.addEventListener('click', () => {
+    file.value = '';
+    checkFile();
+    file.focus();
+  });
   ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add('is-drag'); }));
   ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, () => drop.classList.remove('is-drag')));
   drop.addEventListener('drop', (e) => {
