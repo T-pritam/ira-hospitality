@@ -1,10 +1,11 @@
 # CLAUDE.md: IRA Hospitality website
 
-Marketing site for **IRA Hospitality**, a Hyderabad hospitality consulting, branding and operations studio. It replaces the old React site at https://www.irahospitality.co.in. This repo is self-contained: code, assets, the research capture of the old site, and project notes.
+Marketing site for **IRA Hospitality**, a Hyderabad hospitality consulting, branding and operations studio. Live at https://www.irahospitality.co.in (since 28 Nov 2026, replacing the old React site); content is managed in the IRA admin at https://admin.irahospitality.co.in (repo `ira-admin`). This repo is self-contained: code, assets, the research capture of the old site, and project notes.
 
 **Read before working:**
-1. `docs/HANDOFF.md`: current status, every decision made and why, backend facts, open client items.
-2. `docs/source-pack/source-pack.md`: the source of truth for content (verbatim copy of every page), colours, fonts and old-site behaviour. Screenshots of the old site are in `docs/source-pack/screenshots/`.
+1. `docs/PROJECT_STATUS.md`: **start here.** What is live (website + admin + data), configuration, operations, what is left before and after the client demo, and the plan for moving to IRA's own servers.
+2. `docs/HANDOFF.md`: design decisions and why, backend history, open client items.
+3. `docs/source-pack/source-pack.md`: the source of truth for content (verbatim copy of every page), colours, fonts and old-site behaviour. Screenshots of the old site are in `docs/source-pack/screenshots/`.
 
 ## Commands
 ```bash
