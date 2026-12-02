@@ -1,0 +1,42 @@
+name: Deploy website to VPS
+
+# Every push to main rebuilds the website on the VPS (zero downtime).
+# Content changes made in the admin rebuild it too, through a local hook on the server.
+# The build runs ON the server (/var/www/ira-tools/site-deploy.sh); env values live
+# only in /var/www/env/ira-site-prod.env there, never in GitHub.
+# The SSH key in SSH_PRIVATE_KEY is locked on the server to that one script
+# (authorized_keys command=..., restrict), so it cannot open a shell.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a second push waits for the running one.
+concurrency:
+  group: deploy-ira-site
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Deploy on the VPS
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key && chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          for i in 1 2 3 4 5; do nc -z -w 10 "$SSH_HOST" "$SSH_PORT" && break; echo "SSH not reachable yet ($i)"; sleep 8; done
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" -o BatchMode=yes -o IdentitiesOnly=yes \
+              -o StrictHostKeyChecking=yes -o ServerAliveInterval=30 \
+              "$SSH_USER@$SSH_HOST" "deploy $GITHUB_SHA"
