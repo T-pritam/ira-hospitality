@@ -1,6 +1,7 @@
 # IRA Hospitality: website + admin, build record and roadmap
 
 Status as of **28 Nov 2026**: live on the real domains and ready for the client demo.
+**2 Dec 2026:** hosting moved from Vercel to the team's VPS (Mumbai). Database and files did not move. See section 7.
 This document covers what was built, how the pieces fit, how to operate them, and what is
 left (before the demo, after it, and for the move to IRA's own servers).
 
@@ -17,25 +18,25 @@ left (before the demo, after it, and for the move to IRA's own servers).
 | **Admin + API** | Next.js 16 app: admin panel + the public API the website calls (`T-pritam/ira-admin`, private) | https://admin.irahospitality.co.in |
 | **Database** | PostgreSQL on Supabase (Mumbai, `ap-south-1`) | Supabase project |
 | **Files** | Cloudflare R2 (S3 API): `ira-private` (resumes, signed links only), `ira-public` (project and blog images) | Cloudflare |
-| **Hosting** | Vercel, both projects, region `bom1` | Vercel team `tpritams-projects` |
-| **DNS** | GoDaddy: `@` A, plus `www` and `admin` CNAMEs to Vercel. Email records untouched | GoDaddy |
+| **Hosting** | Team VPS in Mumbai (nginx + PM2), since 2 Dec 2026. Was Vercel `bom1` | Server details: `deploy/vps/README.md` in `ira-admin` (private) |
+| **DNS** | GoDaddy: `@`, `www`, `admin` A records to the VPS. Email records untouched | GoDaddy |
 
 ```
-Visitor ──> www.irahospitality.co.in (static, Vercel)
+Visitor ──> www.irahospitality.co.in (static, VPS nginx)
               │  forms, blog, resume upload (browser → API)
               ▼
             admin.irahospitality.co.in/api  ──> Supabase Postgres
               │                              └─> R2 (resumes: signed PUT/GET; images: public)
-              │  deploy hook on project/job changes
+              │  local rebuild hook on project/job changes
               ▼
-            Vercel rebuild of the website (build pulls /jobs, /projects, blog count)
+            rebuild of the website on the VPS (build pulls /jobs, /projects, blog count)
 ```
 
 **What is live and what needs a rebuild**
 - Instant: applications, enquiries, blog posts (views and clicks).
 - After a rebuild: projects, jobs, and the Blog menu link. The admin triggers the rebuild
-  itself (deploy hook), groups bursts of edits, and confirms when it is live. A rebuild takes
-  about 30 s on a warm cache.
+  itself (rebuild hook), groups bursts of edits, and confirms when it is live. A rebuild is
+  live in about 6–10 s.
 
 ---
 
@@ -103,7 +104,7 @@ Visitor ──> www.irahospitality.co.in (static, Vercel)
 
 ---
 
-## 3. Configuration (names only; values live in Vercel)
+## 3. Configuration (names only; values live in the server's env folder, never in git or GitHub)
 
 **ira-admin**
 | Variable | Purpose |
@@ -113,13 +114,13 @@ Visitor ──> www.irahospitality.co.in (static, Vercel)
 | `SESSION_SECRET` | 32+ random characters |
 | `CORS_ORIGINS` | `https://www.irahospitality.co.in,https://irahospitality.co.in,https://ira-hospitality.vercel.app` |
 | `SITE_URL` | `https://www.irahospitality.co.in` (links and build confirmation) |
-| `REBUILD_WEBHOOK_URL` | The website project's Vercel deploy hook |
+| `REBUILD_WEBHOOK_URL` | The local rebuild hook on the VPS (loopback address + token) |
 | `S3_ENDPOINT` | `https://<R2 account id>.r2.cloudflarestorage.com` |
 | `S3_REGION` | `auto` |
 | `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | R2 API token |
 | `S3_BUCKET_PRIVATE` / `S3_BUCKET_PUBLIC` | `ira-private` / `ira-public` |
 | `S3_PUBLIC_BASE_URL` | Public bucket URL (r2.dev today) |
-| `CRON_SECRET` | Optional; locks `/api/cron/daily` |
+| `CRON_SECRET` | Locks `/api/cron/daily` (called by the server's cron at 00:05 IST) |
 
 **ira-hospitality**
 | Variable | Purpose |
@@ -144,7 +145,7 @@ The R2 `ira-private` CORS allows `PUT` from the www and bare domains, the old ve
   - Image uploads or resumes failing: open `/api/admin/health/storage` while signed in.
   - Forms failing on the website: check that `CORS_ORIGINS` includes the site's origin, then
     redeploy the admin.
-  - Site not updating: check `REBUILD_WEBHOOK_URL`, and Vercel → ira-hospitality → Deployments.
+  - Site not updating: check the build logs on the server (`deploy/vps/README.md` in `ira-admin`), and GitHub → Actions.
 - **Local development**: Docker Postgres + RustFS (S3) for the admin, and `npm run dev` for the
   site with `PUBLIC_API_BASE=http://localhost:3000/api`. Never point tests at production.
 
@@ -181,7 +182,15 @@ The R2 `ira-private` CORS allows `PUT` from the www and bare domains, the old ve
   - Set `CRON_SECRET`.
 - Lighthouse re-check after the integration (target: high 90s mobile, 100 desktop).
 
-## 7. Moving to IRA's own servers (planned)
+## 7. Hosting
+
+**Done 2 Dec 2026: moved from Vercel to the team VPS.**
+- Push to `main` deploys (GitHub Actions → the server builds, swaps atomically, health-checks,
+  rolls back on failure). Measured: zero failed requests during a deploy.
+- Content changes rebuild the site through a local hook in seconds.
+- Env values live only on the server. Details: `ira-admin/deploy/vps/README.md`.
+
+### Moving again later (e.g. to IRA's own servers)
 
 - **Admin**: `npm run build` produces `.next/standalone` (or use the `Dockerfile`). Run it behind
   TLS (Nginx or Caddy) on port 3000, with the same env vars. Replace Vercel Cron with a system
